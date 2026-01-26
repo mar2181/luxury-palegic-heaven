@@ -65,12 +65,13 @@ body {
   overflow-x: hidden;
   background-attachment: fixed;
   background-color: #010413;
+  /* Immersive Oceanic Base */
   background-image:
-    radial-gradient(circle at top right, rgba(26, 115, 232, 0.08), transparent 40%),
-    radial-gradient(circle at bottom left, rgba(229, 193, 0, 0.05), transparent 40%);
+    radial-gradient(circle at top, rgba(26, 115, 232, 0.12) 0%, transparent 60%),
+    linear-gradient(to bottom, #010413, #020b24 50%, #010413);
 }
 
-/* Glassmorphism Utilities */
+/* Glassmorphism Refinement */
 @utility glass {
   background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(12px);
@@ -80,10 +81,18 @@ body {
 }
 
 @utility glass-dark {
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(10, 25, 47, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+@utility neon-gold {
+  filter: drop-shadow(0 0 10px rgba(229, 193, 0, 0.6));
+}
+
+@utility neon-blue {
+  filter: drop-shadow(0 0 10px rgba(26, 115, 232, 0.6));
 }
 
 @utility tab-active-glow {
@@ -91,12 +100,12 @@ body {
 }
 
 .glass-card {
-  @apply glass rounded-2xl p-4 transition-all duration-300 hover:border-primary-gold/30;
+  @apply glass-dark rounded-[32px] p-6 transition-all duration-300 hover:border-primary-gold/30;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -106,7 +115,7 @@ body {
 ::-webkit-scrollbar-thumb {
   background: var(--color-primary-blue);
   border-radius: 10px;
-  opacity: 0.3;
+  opacity: 0.2;
 }
 
 ::-webkit-scrollbar-thumb:hover {
