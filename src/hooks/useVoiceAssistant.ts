@@ -1,34 +1,46 @@
 import { useState, useCallback } from 'react';
 import { FISHING_KNOWLEDGE } from '../data/knowledge_base';
 
-export const useVoiceAssistant = () => {
+// Standalone speech utility
+export const speakText = (text: string, onStart?: () => void, onEnd?: () => void) => {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1.0;
+    utterance.pitch = 1.0;
+    if (onStart) utterance.onstart = onStart;
+    if (onEnd) utterance.onend = onEnd;
+    window.speechSynthesis.speak(utterance);
+};
+
+export const useVoiceAssistant = (onIntent?: (intent: any) => void) => {
     const [isListening, setIsListening] = useState(false);
     const [transcript, setTranscript] = useState('');
     const [response, setResponse] = useState('');
     const [isSpeaking, setIsSpeaking] = useState(false);
 
-    // Initialize Synthesis
     const speak = useCallback((text: string) => {
-        if (!window.speechSynthesis) return;
-
-        // Cancel any existing speech
-        window.speechSynthesis.cancel();
-
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.rate = 1.0;
-        utterance.pitch = 1.0;
-        utterance.onstart = () => setIsSpeaking(true);
-        utterance.onend = () => setIsSpeaking(false);
-
-        window.speechSynthesis.speak(utterance);
+        speakText(
+            text,
+            () => setIsSpeaking(true),
+            () => setIsSpeaking(false)
+        );
     }, []);
 
-    // Simple Intent Parser (Mock AI Brain for now)
     const processIntent = useCallback((text: string) => {
         const lowerText = text.toLowerCase();
 
         if (lowerText.includes('hello') || lowerText.includes('hey')) {
-            return "Hello Captain! I am Pelagic, your first mate. How can I help you today?";
+            return "Hello Captain! I am Capt. Fin, your first mate. How can I help you today?";
+        }
+
+        if (lowerText.includes('go to') || lowerText.includes('show me') || lowerText.includes('open')) {
+            if (lowerText.includes('dashboard')) return { type: 'nav', target: 'dashboard', response: "Heading to the dashboard now, Captain." };
+            if (lowerText.includes('spots') || lowerText.includes('map')) return { type: 'nav', target: 'spots', response: "Scanning the map for hotspots, Captain." };
+            if (lowerText.includes('logbook') || lowerText.includes('history')) return { type: 'nav', target: 'logbook', response: "Opening your catch history." };
+            if (lowerText.includes('tackle') || lowerText.includes('gear')) return { type: 'nav', target: 'tackle', response: "Checking your inventory in the tackle box." };
+            if (lowerText.includes('analytics') || lowerText.includes('stats')) return { type: 'nav', target: 'analytics', response: "Loading your performance analytics." };
+            if (lowerText.includes('settings')) return { type: 'nav', target: 'settings', response: "Opening system settings." };
         }
 
         if (lowerText.includes('redfish') || lowerText.includes('red fish')) {
@@ -53,13 +65,9 @@ export const useVoiceAssistant = () => {
         return "I heard you, but I'm not sure how to help with that yet. Ask me about a species like Redfish or for a fishing tip.";
     }, []);
 
-    // Speech Recognition
     const startListening = useCallback(() => {
         const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-        if (!SpeechRecognition) {
-            alert("Your browser does not support speech recognition.");
-            return;
-        }
+        if (!SpeechRecognition) return;
 
         const recognition = new SpeechRecognition();
         recognition.continuous = false;
@@ -76,22 +84,21 @@ export const useVoiceAssistant = () => {
             const result = event.results[current][0].transcript;
             setTranscript(result);
 
-            const aiResponse = processIntent(result);
-            setResponse(aiResponse);
-            speak(aiResponse);
+            const intent = processIntent(result);
+            const responseText = typeof intent === 'string' ? intent : intent.response;
+
+            setResponse(responseText);
+            speak(responseText);
+
+            if (typeof intent !== 'string' && onIntent) {
+                onIntent(intent);
+            }
         };
 
-        recognition.onend = () => {
-            setIsListening(false);
-        };
-
-        recognition.onerror = (event: any) => {
-            console.error(event.error);
-            setIsListening(false);
-        };
-
+        recognition.onend = () => setIsListening(false);
+        recognition.onerror = () => setIsListening(false);
         recognition.start();
-    }, [processIntent, speak]);
+    }, [processIntent, speak, onIntent]);
 
     return {
         isListening,

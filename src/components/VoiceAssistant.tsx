@@ -3,9 +3,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, Volume2, X, MessageSquare, Waves } from 'lucide-react';
 import { useVoiceAssistant } from '../hooks/useVoiceAssistant';
 
-export const VoiceAssistant: React.FC = () => {
+interface VoiceAssistantProps {
+    onIntent?: (intent: any) => void;
+}
+
+export const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onIntent }) => {
     const [isOpen, setIsOpen] = useState(false);
-    const { isListening, transcript, response, isSpeaking, startListening } = useVoiceAssistant();
+    const { isListening, transcript, response, isSpeaking, startListening } = useVoiceAssistant(onIntent);
 
     return (
         <div className="fixed bottom-24 right-6 z-[2000]">
@@ -20,7 +24,7 @@ export const VoiceAssistant: React.FC = () => {
                         <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center gap-2">
                                 <div className="h-2 w-2 rounded-full bg-primary-gold animate-pulse" />
-                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Pelagic AI</span>
+                                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Capt. Fin</span>
                             </div>
                             <button onClick={() => setIsOpen(false)} className="text-slate-500 hover:text-white">
                                 <X size={16} />
@@ -48,7 +52,7 @@ export const VoiceAssistant: React.FC = () => {
                                 )}
 
                                 <span className="text-[9px] font-bold text-slate-500 mt-4 uppercase tracking-tighter">
-                                    {isListening ? 'Listening...' : isSpeaking ? 'Pelagic is speaking' : 'Tap mic to talk'}
+                                    {isListening ? 'Listening...' : isSpeaking ? 'Capt. Fin is speaking' : 'Tap mic to talk'}
                                 </span>
                             </div>
 
@@ -72,8 +76,8 @@ export const VoiceAssistant: React.FC = () => {
                                 onClick={startListening}
                                 disabled={isListening}
                                 className={`w-full py-4 rounded-2xl flex items-center justify-center gap-2 font-bold transition-all ${isListening
-                                        ? 'bg-slate-800 text-slate-400'
-                                        : 'bg-primary-gold text-black hover:shadow-[0_0_15px_rgba(229,193,0,0.4)]'
+                                    ? 'bg-slate-800 text-slate-400'
+                                    : 'bg-primary-gold text-black hover:shadow-[0_0_15px_rgba(229,193,0,0.4)]'
                                     }`}
                             >
                                 <Mic size={20} fill={isListening ? 'none' : 'currentColor'} />

@@ -12,6 +12,9 @@ import { Welcome } from './pages/Welcome';
 import type { Spot } from './lib/db';
 import { motion, AnimatePresence } from 'framer-motion';
 import { VoiceAssistant } from './components/VoiceAssistant';
+import { fetchWeather } from './services/weather';
+import { useEffect } from 'react';
+import { speakText } from './hooks/useVoiceAssistant';
 
 function App() {
   const [isWelcome, setIsWelcome] = useState(true);
@@ -19,12 +22,36 @@ function App() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [selectedSpot, setSelectedSpot] = useState<Spot | null>(null);
 
+  // Proactive Weather Monitoring
+  useEffect(() => {
+    if (isWelcome) return;
+
+    const checkConditions = async () => {
+      // Check SPI Center by default
+      const weather = await fetchWeather(26.27, -97.04);
+      if (weather.windSpeed > 15) {
+        speakText(`Captain, be advised. The wind at South Padre is currently ${Math.round(weather.windSpeed)} miles per hour. Conditions may be hazardous for small craft.`);
+      }
+    };
+
+    const interval = setInterval(checkConditions, 5 * 60 * 1000); // Check every 5 mins
+    checkConditions(); // Initial check
+
+    return () => clearInterval(interval);
+  }, [isWelcome]);
+
   const handleTabChange = (tabId: string) => {
     if (tabId === 'add') {
       setShowAddModal(true);
     } else {
       setActiveTab(tabId);
       setSelectedSpot(null); // Clear detail view when switching tabs
+    }
+  };
+
+  const handleVoiceIntent = (intent: any) => {
+    if (intent.type === 'nav') {
+      setActiveTab(intent.target);
     }
   };
 
@@ -100,7 +127,7 @@ function App() {
           </AnimatePresence>
 
           <BottomNav activeTab={activeTab} setActiveTab={handleTabChange} />
-          <VoiceAssistant />
+          <VoiceAssistant onIntent={handleVoiceIntent} />
         </motion.div>
       )}
     </AnimatePresence>
