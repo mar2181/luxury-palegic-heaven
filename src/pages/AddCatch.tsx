@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, MapPin, Thermometer, Wind, X, Check, Search, ChevronRight } from 'lucide-react';
 import { db } from '../lib/db';
+import { fetchWeather, type WeatherData } from '../services/weather';
 
 interface AddCatchProps {
     onClose: () => void;
@@ -16,6 +17,17 @@ export const AddCatch: React.FC<AddCatchProps> = ({ onClose }) => {
     const [size, setSize] = useState('');
     const [weight, setWeight] = useState('');
     const [isSaving, setIsSaving] = useState(false);
+    const [currentWeather, setCurrentWeather] = useState<WeatherData | null>(null);
+
+    React.useEffect(() => {
+        if (step === 'details') {
+            const loadWeather = async () => {
+                const data = await fetchWeather(30.2672, -97.7431); // Default to Lake Travis for now or use navigator.geolocation
+                setCurrentWeather(data);
+            };
+            loadWeather();
+        }
+    }, [step]);
 
     const handleTakePhoto = () => {
         // Simulate photo capture
@@ -39,10 +51,10 @@ export const AddCatch: React.FC<AddCatchProps> = ({ onClose }) => {
                     name: 'Lake Travis, TX',
                 },
                 weather: {
-                    temp: 72,
-                    conditions: 'Partly Cloudy',
-                    wind: '8mph NE',
-                    pressure: 1012,
+                    temp: currentWeather?.temp || 72,
+                    conditions: currentWeather?.conditions || 'Partly Cloudy',
+                    wind: `${currentWeather?.windSpeed || 8}mph`,
+                    pressure: currentWeather?.pressure || 1012,
                 },
                 bait: 'Crankbait',
                 technique: 'Casting',
@@ -169,11 +181,11 @@ export const AddCatch: React.FC<AddCatchProps> = ({ onClose }) => {
                                 <div className="glass-card grid grid-cols-2 divide-x divide-white/5">
                                     <div className="flex items-center justify-center gap-3 pr-4">
                                         <Thermometer size={18} className="text-primary-blue" />
-                                        <span className="text-sm font-bold">72°F</span>
+                                        <span className="text-sm font-bold">{currentWeather ? `${Math.round(currentWeather.temp)}°F` : '--°F'}</span>
                                     </div>
                                     <div className="flex items-center justify-center gap-3 pl-4">
                                         <Wind size={18} className="text-primary-blue" />
-                                        <span className="text-sm font-bold">8mph NE</span>
+                                        <span className="text-sm font-bold">{currentWeather ? `${Math.round(currentWeather.windSpeed)}mph` : '--mph'}</span>
                                     </div>
                                 </div>
                             </div>

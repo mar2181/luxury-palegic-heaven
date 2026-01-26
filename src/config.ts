@@ -6,7 +6,6 @@
  */
 
 export const API_CONFIG = {
-    39a4d11365db7822ea14d8b0d6c6f950
-    OPENWEATHER_API_KEY: '', // 
+    OPENWEATHER_API_KEY: '39a4d11365db7822ea14d8b0d6c6f950',
     RAINVIEWER_BASE_URL: 'https://tilecache.rainviewer.com',
 };

@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { db, type Spot } from '../lib/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { API_CONFIG } from '../config';
+import { SPI_REEFS } from '../data/spi_reefs';
 import L from 'leaflet';
 
 // Fix for default marker icons
@@ -132,7 +133,8 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
                         species: ['Largemouth Bass', 'Crappie'],
                         isFavorite: true,
                         createdAt: Date.now()
-                    }
+                    },
+                    ...(SPI_REEFS as any[])
                 ]);
             }
         };
@@ -228,8 +230,8 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
             {/* Map Content */}
             <div className="flex-1 z-0">
                 <MapContainer
-                    center={[30.2672, -97.7431]}
-                    zoom={10}
+                    center={[26.27, -97.04]}
+                    zoom={12}
                     style={{ height: '100%', width: '100%' }}
                     zoomControl={false}
                 >
