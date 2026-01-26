@@ -3,12 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, MapPin, Thermometer, Wind, X, Check, Search, ChevronRight } from 'lucide-react';
 import { db } from '../lib/db';
 import { fetchWeather, type WeatherData } from '../services/weather';
+import { analyzeCatchPhoto } from '../services/fishAnalysisService';
+import { speakText } from '../hooks/useVoiceAssistant';
 
 interface AddCatchProps {
     onClose: () => void;
 }
 
-type Step = 'photo' | 'details' | 'success';
+type Step = 'photo' | 'scanning' | 'details' | 'success';
 
 export const AddCatch: React.FC<AddCatchProps> = ({ onClose }) => {
     const [step, setStep] = useState<Step>('photo');
@@ -29,10 +31,25 @@ export const AddCatch: React.FC<AddCatchProps> = ({ onClose }) => {
         }
     }, [step]);
 
-    const handleTakePhoto = () => {
-        // Simulate photo capture
-        setPhotos(['/assets/images/reef/red-fish-reef.webp']);
-        setStep('details');
+    const handleTakePhoto = async () => {
+        // Capture photo
+        const mockPhoto = '/assets/images/reef/red-fish-reef.webp';
+        setPhotos([mockPhoto]);
+        setStep('scanning');
+
+        try {
+            // Start AI Analysis
+            const result = await analyzeCatchPhoto(mockPhoto);
+            setSpecies(result.species);
+            setSize(result.estimatedLength.toString());
+            setWeight(result.estimatedWeight.toString());
+
+            speakText(`Captain, I've identified a ${result.species} approximately ${Math.round(result.estimatedLength)} inches long.`);
+            setStep('details');
+        } catch (err) {
+            console.error('Analysis failed', err);
+            setStep('details'); // Fallback to manual
+        }
     };
 
     const handleSave = async () => {
@@ -108,6 +125,47 @@ export const AddCatch: React.FC<AddCatchProps> = ({ onClose }) => {
                                 </div>
                             </div>
                             <p className="text-center text-slate-400">Capture your catch to auto-identify the species and record conditions.</p>
+                        </motion.div>
+                    )}
+
+                    {step === 'scanning' && (
+                        <motion.div
+                            key="scanning"
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            className="flex h-full flex-col items-center justify-center p-6"
+                        >
+                            <div className="relative w-full max-w-sm aspect-[3/4] rounded-3xl overflow-hidden shadow-2xl bg-slate-900 border border-white/10">
+                                <img src={photos[0]} className="h-full w-full object-cover opacity-50 contrast-125" />
+
+                                {/* Bio-Scan UI Elements */}
+                                <div className="absolute inset-0 flex flex-col items-center justify-center">
+                                    <motion.div
+                                        className="w-[120%] h-1 bg-primary-gold/60 shadow-[0_0_20px_rgba(229,193,0,1)] z-10"
+                                        animate={{ top: ['0%', '100%', '0%'] }}
+                                        transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+                                        style={{ position: 'absolute' }}
+                                    />
+                                    <div className="flex flex-col items-center gap-4 text-primary-gold z-20">
+                                        <div className="h-20 w-20 rounded-full border-2 border-primary-gold/30 border-t-primary-gold animate-spin flex items-center justify-center">
+                                            <Search size={32} />
+                                        </div>
+                                        <div className="bg-black/80 backdrop-blur-md px-6 py-3 rounded-2xl border border-primary-gold/20">
+                                            <p className="text-xs font-black uppercase tracking-[4px] animate-pulse">Analyzing Biometrics...</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Data HUD */}
+                                <div className="absolute top-8 left-8 flex flex-col gap-2">
+                                    <div className="flex items-center gap-2">
+                                        <div className="h-2 w-2 bg-red-500 rounded-full animate-ping" />
+                                        <span className="text-[10px] font-black text-white/40 uppercase tracking-widest">Live Vision Feed</span>
+                                    </div>
+                                    <div className="h-px w-24 bg-white/20" />
+                                </div>
+                            </div>
                         </motion.div>
                     )}
 
