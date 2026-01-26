@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
-import { MapPin, Navigation, Search, Anchor, Layers, Wind, Thermometer, Waves, X, Star, Compass, Info, RefreshCw } from 'lucide-react';
+import { MapPin, Navigation, Search, Anchor, Layers, Wind, Thermometer, Waves, X, Star, Compass } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { db, type Spot } from '../lib/db';
 import { useLiveQuery } from 'dexie-react-hooks';
