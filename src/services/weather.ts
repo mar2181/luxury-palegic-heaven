@@ -15,8 +15,9 @@ const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 import { API_CONFIG } from '../config';
 
 export const fetchWeather = async (lat: number, lng: number): Promise<WeatherData> => {
-    // Check cache first
-    const cached = localStorage.getItem(CACHE_KEY);
+    // Check specific cache for this location (simplified for map pan performance)
+    const cacheKey = `${CACHE_KEY}_${lat.toFixed(2)}_${lng.toFixed(2)}`;
+    const cached = localStorage.getItem(cacheKey);
     if (cached) {
         const { data, timestamp } = JSON.parse(cached);
         if (Date.now() - timestamp < CACHE_TTL) {

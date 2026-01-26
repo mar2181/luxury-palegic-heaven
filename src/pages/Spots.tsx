@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import { MapPin, Navigation, Search, Anchor, Layers, Wind, Thermometer, Waves, X, Star } from 'lucide-react';
+import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
+import { MapPin, Navigation, Search, Anchor, Layers, Wind, Thermometer, Waves, X, Star, Compass, Info, RefreshCw } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { db, type Spot } from '../lib/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { API_CONFIG } from '../config';
 import { SPI_REEFS } from '../data/spi_reefs';
+import { fetchWeather, type WeatherData } from '../services/weather';
 import L from 'leaflet';
 
 // Fix for default marker icons
@@ -45,6 +46,27 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
     const [searchQuery, setSearchQuery] = useState('');
     const [filterType, setFilterType] = useState('all');
     const [showLayerPanel, setShowLayerPanel] = useState(false);
+    const [mapCenter, setMapCenter] = useState<[number, number]>([26.27, -97.04]);
+    const [centerWeather, setCenterWeather] = useState<WeatherData | null>(null);
+    const [isLoadingWeather, setIsLoadingWeather] = useState(false);
+
+    const loadCenterWeather = async (lat: number, lng: number) => {
+        setIsLoadingWeather(true);
+        const data = await fetchWeather(lat, lng);
+        setCenterWeather(data);
+        setIsLoadingWeather(false);
+    };
+
+    const MapEventsHandler = () => {
+        useMapEvents({
+            moveend: (e) => {
+                const center = e.target.getCenter();
+                setMapCenter([center.lat, center.lng]);
+                loadCenterWeather(center.lat, center.lng);
+            }
+        });
+        return null;
+    };
 
     const [layers, setLayers] = useState<MapLayer[]>([
         {
@@ -299,7 +321,68 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
                             </Popup>
                         </Marker>
                     ))}
+
+                    <MapEventsHandler />
                 </MapContainer>
+            </div>
+
+            {/* Map Intelligence Overlay */}
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-md px-4 pointer-events-none">
+                <motion.div
+                    initial={{ y: 20, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    className="glass-dark pointer-events-auto rounded-2xl p-3 border-white/5 shadow-2xl flex items-center gap-4"
+                >
+                    <div className="flex flex-col items-center justify-center h-12 w-12 rounded-xl bg-white/5 border border-white/10 shrink-0">
+                        <Compass className={`text-primary-gold transition-transform duration-700 ${isLoadingWeather ? 'animate-spin' : ''}`} style={{ transform: centerWeather ? `rotate(${centerWeather.windDeg}deg)` : 'none' }} size={20} />
+                        <span className="text-[8px] font-bold text-slate-500 mt-1">WIND</span>
+                    </div>
+
+                    <div className="flex-1 grid grid-cols-3 gap-2 px-2 border-x border-white/10">
+                        <div className="flex flex-col items-center">
+                            <span className="text-[7px] font-bold text-slate-500 uppercase tracking-tighter">Temp</span>
+                            <span className="text-sm font-bold text-white">{centerWeather ? `${Math.round(centerWeather.temp)}°` : '--'}</span>
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <span className="text-[7px] font-bold text-slate-500 uppercase tracking-tighter">Wind</span>
+                            <span className="text-sm font-bold text-white">{centerWeather ? `${Math.round(centerWeather.windSpeed)}m` : '--'}</span>
+                        </div>
+                        <div className="flex flex-col items-center">
+                            <span className="text-[7px] font-bold text-slate-500 uppercase tracking-tighter">Baro</span>
+                            <span className="text-sm font-bold text-white tracking-tighter">{centerWeather ? `${centerWeather.pressure}h` : '--'}</span>
+                        </div>
+                    </div>
+
+                    <div className="flex flex-col items-end gap-1 shrink-0 px-2">
+                        <span className="text-[8px] font-bold text-slate-400 italic">Center Coordinates</span>
+                        <div className="flex items-center gap-2 text-[9px] font-mono text-primary-blue">
+                            <span>{mapCenter[0].toFixed(3)}°N</span>
+                            <span>{mapCenter[1].toFixed(3)}°W</span>
+                        </div>
+                    </div>
+                </motion.div>
+            </div>
+
+            {/* Map Legends */}
+            <div className="absolute top-48 left-6 z-[999] flex flex-col gap-2">
+                {layers.filter(l => l.isActive && (l.id === 'wind' || l.id === 'temp' || l.id === 'rain' || l.id === 'pressure')).map(layer => (
+                    <motion.div
+                        key={`legend-${layer.id}`}
+                        initial={{ x: -20, opacity: 0 }}
+                        animate={{ x: 0, opacity: 1 }}
+                        className="glass-dark p-2 rounded-xl border-white/5 shadow-xl min-w-[120px]"
+                    >
+                        <div className="flex items-center gap-2 mb-2">
+                            <layer.icon size={12} className={layer.color} />
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-300">{layer.name}</span>
+                        </div>
+                        <div className="h-2 w-full rounded-full bg-gradient-to-r from-blue-500 via-green-400 to-red-500 mb-1" />
+                        <div className="flex justify-between text-[8px] font-bold text-slate-500">
+                            <span>{layer.id === 'temp' ? '40°F' : layer.id === 'wind' ? '0kts' : layer.id === 'pressure' ? '980h' : 'Light'}</span>
+                            <span>{layer.id === 'temp' ? '95°F' : layer.id === 'wind' ? '40kts' : layer.id === 'pressure' ? '1040h' : 'Heavy'}</span>
+                        </div>
+                    </motion.div>
+                ))}
             </div>
 
             {/* Spot Detail Sheets */}
