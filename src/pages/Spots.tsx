@@ -66,9 +66,27 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
             color: 'text-orange-500'
         },
         {
+            id: 'wind',
+            name: 'Wind (Speed/Dir)',
+            icon: Wind,
+            url: `https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=${API_CONFIG.OPENWEATHER_API_KEY}`,
+            opacity: 0.5,
+            isActive: false,
+            color: 'text-primary-blue'
+        },
+        {
+            id: 'pressure',
+            name: 'Barometer',
+            icon: Layers,
+            url: `https://tile.openweathermap.org/map/pressure_new/{z}/{x}/{y}.png?appid=${API_CONFIG.OPENWEATHER_API_KEY}`,
+            opacity: 0.4,
+            isActive: false,
+            color: 'text-purple-400'
+        },
+        {
             id: 'rain',
-            name: 'Precipitation',
-            icon: Wind, // Using Wind icon for movement/weather
+            name: 'Radar (Precip)',
+            icon: Waves,
             url: `${API_CONFIG.RAINVIEWER_BASE_URL}/v2/radar/nowcast_10/256/{z}/{x}/{y}/1/1_1.png`,
             opacity: 0.6,
             isActive: false,
