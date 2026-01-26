@@ -54,7 +54,7 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 4.7,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/cancun_caribbean_hero_1769455962289.png',
+            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/cozumel_reef_hero_1769456448946.png',
             'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/mahi_mahi_species_1769456029415.png'
         ],
         notes: 'Technical fishing along the deep shelf. Great for trolling.',
