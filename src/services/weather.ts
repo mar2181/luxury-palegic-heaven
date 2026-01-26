@@ -12,7 +12,9 @@ export interface WeatherData {
 const CACHE_KEY = 'pelagic_weather_cache';
 const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
-export const fetchWeather = async (_lat: number, _lng: number): Promise<WeatherData> => {
+import { API_CONFIG } from '../config';
+
+export const fetchWeather = async (lat: number, lng: number): Promise<WeatherData> => {
     // Check cache first
     const cached = localStorage.getItem(CACHE_KEY);
     if (cached) {
@@ -22,11 +24,32 @@ export const fetchWeather = async (_lat: number, _lng: number): Promise<WeatherD
         }
     }
 
-    // Use a mock response if no API key, or real fetch if available
-    // In a real app, this would call OWM: 
-    // `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&appid=${API_KEY}&units=imperial`
+    try {
+        if (API_CONFIG.OPENWEATHER_API_KEY) {
+            const response = await fetch(
+                `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&appid=${API_CONFIG.OPENWEATHER_API_KEY}&units=imperial`
+            );
+            if (response.ok) {
+                const json = await response.json();
+                const data: WeatherData = {
+                    temp: json.main.temp,
+                    conditions: json.weather[0].main,
+                    windSpeed: json.wind.speed,
+                    windDeg: json.wind.deg,
+                    pressure: json.main.pressure,
+                    humidity: json.main.humidity,
+                    city: json.name,
+                    timestamp: Date.now(),
+                };
+                localStorage.setItem(CACHE_KEY, JSON.stringify({ data, timestamp: Date.now() }));
+                return data;
+            }
+        }
+    } catch (error) {
+        console.error('Weather fetch failed, falling back to mock:', error);
+    }
 
-    // High-fidelity mock data simulation
+    // High-fidelity mock data simulation fallback
     const mockData: WeatherData = {
         temp: 74 + Math.random() * 5,
         conditions: 'Partly Cloudy',

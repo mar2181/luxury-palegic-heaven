@@ -4,6 +4,7 @@ import { MapPin, Navigation, Search, Anchor, Layers, Wind, Thermometer, Waves, X
 import { motion, AnimatePresence } from 'framer-motion';
 import { db, type Spot } from '../lib/db';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { API_CONFIG } from '../config';
 import L from 'leaflet';
 
 // Fix for default marker icons
@@ -58,17 +59,17 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
             id: 'temp',
             name: 'Temp (SST)',
             icon: Thermometer,
-            url: 'https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=YOUR_API_KEY',
+            url: `https://tile.openweathermap.org/map/temp_new/{z}/{x}/{y}.png?appid=${API_CONFIG.OPENWEATHER_API_KEY}`,
             opacity: 0.5,
             isActive: false,
             color: 'text-orange-500'
         },
         {
-            id: 'wind',
-            name: 'Wind Patterns',
-            icon: Wind,
-            url: 'https://tile.openweathermap.org/map/wind_new/{z}/{x}/{y}.png?appid=YOUR_API_KEY',
-            opacity: 0.5,
+            id: 'rain',
+            name: 'Precipitation',
+            icon: Wind, // Using Wind icon for movement/weather
+            url: `${API_CONFIG.RAINVIEWER_BASE_URL}/v2/radar/nowcast_10/256/{z}/{x}/{y}/1/1_1.png`,
+            opacity: 0.6,
             isActive: false,
             color: 'text-primary-gold'
         },

@@ -96,3 +96,6 @@ I have verified the following:
 
 The "Pelagic Heaven" engine is now ready for deployment.
 🚤🌊🏆🥇
+### 12. Weather & Radar Intelligence
+- **RainViewer Integration:** Built-in high-fidelity precipitation radar that works out-of-the-box for free.
+- **Centralized API Config:** Easily manage global API keys for premium layers in `src/config.ts`.
