@@ -29,7 +29,7 @@ export const TackleBox: React.FC = () => {
                         type: 'other',
                         brand: 'Pelagic Gear',
                         color: 'Silver/Gold',
-                        photo: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/gear_premium_reel_lure_1769427291421.png',
+                        photo: '/assets/images/gear_premium_reel_lure_1769427291421.png',
                         notes: 'High-precision saltwater reel for professional offshore use.',
                         catchIds: [1, 2, 3],
                         createdAt: Date.now()
@@ -39,7 +39,7 @@ export const TackleBox: React.FC = () => {
                         type: 'lure',
                         brand: 'Pelagic Gear',
                         color: 'Electric Blue',
-                        photo: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/gear_premium_reel_lure_1769427291421.png',
+                        photo: '/assets/images/gear_premium_reel_lure_1769427291421.png',
                         notes: 'High-speed trolling lure for pelagic species.',
                         catchIds: [4, 5],
                         createdAt: Date.now()

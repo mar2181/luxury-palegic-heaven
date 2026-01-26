@@ -1,6 +1,6 @@
 # Pelagic Heaven - Luxury Fishing Companion Walkthrough
 
-![High-Fidelity Dashboard Alignment](C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/oceanic_underwater_luxury_bg_v2_1769426648660.png)
+![High-Fidelity Dashboard Alignment](/assets/images/oceanic_underwater_luxury_bg_v2_1769426648660.png)
 
 I have successfully built the foundation and core features of the **Pelagic Heaven** fishing app, following the strategic frameworks and product specifications we established.
 
@@ -70,11 +70,11 @@ A frictionless, multi-step flow for recording catches:
 We have integrated professional-grade imagery and premium typography to elevate the app to a "Pelagic" standard.
 
 ````carousel
-![Largemouth Bass Catch](largemouth_bass_catch.png)
+![Largemouth Bass Catch](/assets/images/largemouth_bass_catch_1769424713223.png)
 <!-- slide -->
-![Rainbow Trout Catch](rainbow_trout_catch.png)
+![Rainbow Trout Catch](/assets/images/rainbow_trout_catch_1769424725679.png)
 <!-- slide -->
-![Redfish Catch](redfish_catch_ocean.png)
+![Redfish Catch](/assets/images/redfish_catch_ocean_1769424741309.png)
 ````
 
 ---
