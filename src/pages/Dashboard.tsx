@@ -1,179 +1,169 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Sun, Anchor, Compass, MapPin } from 'lucide-react';
+import { Cloud, Wind, Thermometer, Moon, Sun, TrendingUp, MapPin } from 'lucide-react';
+import logo from '../assets/logo.png';
+import { fetchWeather, calculateFishingScore, type WeatherData } from '../services/weather';
+import { getSolunarData, type SolunarData } from '../services/solunar';
 
 export const Dashboard: React.FC<{ onNavigate?: (tab: string) => void }> = ({ onNavigate }) => {
-    const [score] = useState(8.2); // Mocked for exact alignment
+    const [weather, setWeather] = useState<WeatherData | null>(null);
+    const [solunar, setSolunar] = useState<SolunarData | null>(null);
+    const [score, setScore] = useState(0);
+
+    useEffect(() => {
+        const initData = async () => {
+            const lat = 30.2672;
+            const lng = -97.7431;
+            const wData = await fetchWeather(lat, lng);
+            const sData = getSolunarData(lat, lng);
+            setWeather(wData);
+            setSolunar(sData);
+            setScore(calculateFishingScore(wData));
+        };
+        initData();
+    }, []);
 
     return (
-        <div className="relative min-h-[110vh] flex flex-col gap-10 pb-40 overflow-hidden">
-            {/* Cinematic Background */}
-            <div className="absolute inset-0 z-0 h-full w-full pointer-events-none">
-                <img
-                    src="file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/oceanic_underwater_luxury_bg_v2_1769426648660.png"
-                    className="h-full w-full object-cover scale-105 opacity-60"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-[#010413]/40 via-transparent to-[#010413]" />
-            </div>
-
-            {/* Header: Branding */}
-            <header className="relative z-10 flex flex-col items-center pt-8">
-                <div className="flex flex-col items-center gap-2">
-                    <div className="h-10 w-10 glass-dark rounded-full flex items-center justify-center border-primary-gold/20 shadow-[0_0_15px_rgba(229,193,0,0.3)]">
-                        <Anchor size={20} className="text-primary-gold" />
+        <div className="flex flex-col gap-8 pb-32 pt-6">
+            <header className="flex items-center justify-between px-6">
+                <div className="flex items-center gap-4">
+                    <img src={logo} alt="Pelagic Heaven Logo" className="h-14 w-14 object-contain" />
+                    <div>
+                        <h1 className="text-2xl font-bold tracking-tight text-gold">Pelagic Heaven</h1>
+                        <p className="text-slate-400 text-xs">{weather?.city || 'Austin'} • {new Date().toLocaleDateString([], { month: 'short', day: 'numeric' })}</p>
                     </div>
-                    <h1 className="text-2xl font-black tracking-[0.15em] text-primary-gold uppercase drop-shadow-lg">
-                        Pelagic Heaven
-                    </h1>
                 </div>
+                <button
+                    onClick={() => onNavigate?.('analytics')}
+                    className="glass flex h-12 w-12 items-center justify-center rounded-2xl border-primary-gold/20 text-primary-gold hover:bg-gold/10 transition-colors"
+                >
+                    <TrendingUp size={20} />
+                </button>
             </header>
 
-            {/* Main Forecast Gauge */}
-            <section className="relative z-10 flex flex-col items-center justify-center px-6">
+            <section className="px-6">
                 <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="relative flex items-center justify-center h-[300px] w-[300px]"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="glass-card flex flex-col gap-6 bg-white/[0.03]"
                 >
-                    {/* Glowing Rings */}
-                    <div className="absolute h-full w-full rounded-full border-[10px] border-white/5" />
-                    <div className="absolute h-full w-full rounded-full border-[12px] border-primary-gold/20 neon-gold pulse-gold" />
-
-                    <svg className="absolute h-full w-full rotate-[-90deg]">
-                        <motion.circle
-                            cx="150"
-                            cy="150"
-                            r="140"
-                            fill="none"
-                            stroke="var(--color-primary-gold)"
-                            strokeWidth="10"
-                            strokeDasharray="880"
-                            initial={{ strokeDashoffset: 880 }}
-                            animate={{ strokeDashoffset: 880 - (880 * (score / 10)) }}
-                            transition={{ duration: 2, ease: "easeOut" }}
-                            strokeLinecap="round"
-                            className="drop-shadow-[0_0_15px_rgba(229,193,0,0.8)]"
-                        />
-                    </svg>
-
-                    {/* Gauge Interior */}
-                    <div className="flex flex-col items-center text-center">
-                        <span className="text-[12px] font-bold text-white/50 uppercase tracking-[3px] mb-2">Fishing Forecast</span>
-                        <motion.span
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            className="text-7xl font-black text-white tracking-tighter drop-shadow-[0_0_20px_rgba(255,255,255,0.4)]"
-                        >
-                            {score.toFixed(1)}
-                        </motion.span>
+                    <div className="flex items-center justify-between">
+                        <h2 className="text-xs font-bold text-slate-500 uppercase tracking-[2px]">Daily Success Index</h2>
+                        <span className={`rounded-full px-3 py-1 text-[10px] font-black tracking-widest ${score > 7 ? 'bg-primary-gold/20 text-primary-gold' : 'bg-slate-500/20 text-slate-400'}`}>
+                            {score > 8 ? 'EXCELLENT' : score > 6 ? 'GOOD' : 'FAIR'}
+                        </span>
                     </div>
 
-                    {/* Wavy Water Animation */}
-                    <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[160px] h-12 overflow-hidden opacity-50">
-                        <motion.div
-                            animate={{ x: [-20, 0, -20] }}
-                            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                            className="flex gap-0"
-                        >
-                            <svg width="200" height="40" viewBox="0 0 200 40" className="text-primary-blue fill-current">
-                                <path d="M0 20 Q50 0, 100 20 T200 20 V40 H0 Z" />
+                    <div className="flex items-center gap-10">
+                        <div className="relative flex h-28 w-28 items-center justify-center">
+                            <svg className="h-full w-full rotate-[-90deg]">
+                                <circle cx="56" cy="56" r="48" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="10" />
+                                <motion.circle
+                                    cx="56" cy="56" r="48" fill="none" stroke="var(--color-primary-gold)" strokeWidth="10" strokeDasharray="301.6"
+                                    initial={{ strokeDashoffset: 301.6 }}
+                                    animate={{ strokeDashoffset: 301.6 - (301.6 * (score / 10)) }}
+                                    transition={{ duration: 1.5, ease: "easeOut" }}
+                                    strokeLinecap="round"
+                                    className="drop-shadow-[0_0_12px_rgba(229,193,0,0.6)]"
+                                />
                             </svg>
-                            <svg width="200" height="40" viewBox="0 0 200 40" className="text-primary-blue fill-current">
-                                <path d="M0 20 Q50 40, 100 20 T200 20 V40 H0 Z" opacity="0.5" />
-                            </svg>
-                        </motion.div>
-                    </div>
+                            <div className="absolute flex flex-col items-center text-center">
+                                <span className="text-3xl font-black text-white tracking-tighter leading-none">{score.toFixed(1)}</span>
+                                <span className="text-[9px] text-slate-500 font-black uppercase tracking-widest mt-1">INDEX</span>
+                            </div>
+                        </div>
 
-                    {/* Gauge Pointer */}
-                    <motion.div
-                        initial={{ rotate: -90 }}
-                        animate={{ rotate: 45 }}
-                        className="absolute h-[140px] w-1 bg-gradient-to-t from-transparent via-primary-blue to-primary-blue origin-bottom bottom-1/2 rounded-full neon-blue"
-                    />
+                        <div className="grid flex-1 grid-cols-2 gap-y-4 gap-x-6">
+                            <div className="flex items-center gap-3">
+                                <Thermometer size={16} className="text-primary-blue" />
+                                <div className="flex flex-col">
+                                    <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">Air Temp</span>
+                                    <span className="text-sm font-black text-white">{weather?.temp.toFixed(0)}°F</span>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <Wind size={16} className="text-primary-blue" />
+                                <div className="flex flex-col">
+                                    <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">Wind VEL</span>
+                                    <span className="text-sm font-black text-white">{weather?.windSpeed.toFixed(0)} mph</span>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <Cloud size={16} className="text-primary-blue" />
+                                <div className="flex flex-col">
+                                    <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">Sky COND</span>
+                                    <span className="text-sm font-black text-white">Prly Cldy</span>
+                                </div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                                <TrendingUp size={16} className="text-primary-blue" />
+                                <div className="flex flex-col">
+                                    <span className="text-[9px] text-slate-500 font-bold uppercase tracking-widest">Pressure</span>
+                                    <span className="text-sm font-black text-white">{weather?.pressure.toFixed(0)} mb</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </motion.div>
             </section>
 
-            {/* Action Components Grid */}
-            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-6 px-6">
-                {/* Solunar Card */}
-                <motion.div
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className="glass-card"
-                >
-                    <div className="flex items-center justify-between mb-6">
-                        <h3 className="text-[10px] font-black text-white uppercase tracking-[3px]">Solunar Forecast</h3>
-                        <Sun size={14} className="text-primary-gold" />
-                    </div>
-
-                    <div className="relative h-24 mb-6">
-                        {/* Arc visualization */}
-                        <svg viewBox="0 0 100 50" className="w-full h-full text-white/5">
-                            <path d="M10,40 Q50,0 90,40" fill="none" stroke="currentColor" strokeWidth="4" />
-                            <circle cx="50" cy="15" r="4" className="text-primary-gold fill-current neon-gold" />
-                        </svg>
-                        <div className="absolute inset-0 flex items-center justify-center pt-8">
-                            <div className="flex flex-col items-center">
-                                <span className="text-[9px] font-black text-white/40 uppercase mb-1">Peak</span>
-                                <span className="text-xl font-black text-white tracking-tight">1:10 AM</span>
-                            </div>
+            <section className="px-6">
+                <h3 className="mb-3 text-xs font-bold text-slate-500 uppercase tracking-[2px] ml-1">Solunar Intelligence</h3>
+                <div className="grid grid-cols-2 gap-4">
+                    <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 }} className="glass rounded-2xl p-5 border-white/5 bg-white/[0.02]">
+                        <div className="mb-3 flex items-center justify-between">
+                            <span className="text-[10px] text-slate-500 font-black uppercase tracking-widest">Peak Time</span>
+                            <Sun size={14} className="text-primary-gold" />
                         </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 mt-4">
-                        <div className="flex flex-col gap-1">
-                            <span className="text-primary-gold text-[8px] font-black uppercase tracking-widest text-center">Major</span>
-                            <div className="h-1 w-full bg-primary-gold rounded-full" />
-                            <span className="text-[10px] font-bold text-white/60 text-center">2:00 AM</span>
+                        <p className="text-xl font-black text-white tracking-tight">{solunar?.majorPeak || '--:--'}</p>
+                        <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1">Duration: 2h</p>
+                    </motion.div>
+                    <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }} className="glass rounded-2xl p-5 border-white/5 bg-white/[0.02]">
+                        <div className="mb-3 flex items-center justify-between">
+                            <span className="text-[10px] text-slate-500 font-black uppercase tracking-widest">Moon Phase</span>
+                            <Moon size={14} className="text-primary-blue" />
                         </div>
-                        <div className="flex flex-col gap-1">
-                            <span className="text-primary-blue text-[8px] font-black uppercase tracking-widest text-center">Minor</span>
-                            <div className="h-1 w-full bg-primary-blue/30 rounded-full" />
-                            <span className="text-[10px] font-bold text-white/60 text-center">7:00 PM</span>
-                        </div>
-                    </div>
-                </motion.div>
+                        <p className="text-xl font-black text-white tracking-tight truncate">{solunar?.moonPhase || '---'}</p>
+                        <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1">{solunar?.moonIllumination}% Illum</p>
+                    </motion.div>
+                </div>
+            </section>
 
-                {/* Recent Catches Card */}
-                <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    className="glass-card flex flex-col"
-                >
-                    <div className="flex items-center justify-between mb-6">
-                        <h3 className="text-[10px] font-black text-white uppercase tracking-[3px]">Recent Catches</h3>
-                        <Compass size={14} className="text-primary-blue" />
-                    </div>
-
-                    <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
-                        {[
-                            { name: 'Tuna', weight: '3.50 kg', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=300' },
-                            { name: 'Mahi', weight: '3.20 kg', img: 'https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&q=80&w=300' },
-                            { name: 'Wahoo', weight: '1.50 kg', img: 'https://images.unsplash.com/photo-1534043464124-3be32fe000c9?auto=format&fit=crop&q=80&w=300' }
-                        ].map((fish, i) => (
-                            <div key={i} className="min-w-[100px] flex flex-col gap-2">
-                                <div className="h-28 w-28 rounded-[20px] overflow-hidden bg-white/5 border border-white/10">
-                                    <img src={fish.img} className="h-full w-full object-cover opacity-80" />
-                                </div>
-                                <div className="px-1">
-                                    <p className="text-[12px] font-black text-white leading-none mb-1">{fish.name}</p>
-                                    <p className="text-[10px] font-bold text-white/40">{fish.weight}</p>
-                                    <p className="text-[8px] font-bold text-primary-blue uppercase mt-1 flex items-center gap-1">
-                                        <MapPin size={8} /> Location
-                                    </p>
+            <section className="flex flex-col gap-4">
+                <div className="flex items-center justify-between px-6">
+                    <h3 className="text-xs font-bold text-slate-500 uppercase tracking-[2px]">Recent Catches</h3>
+                    <button className="text-primary-gold text-[10px] font-bold uppercase tracking-widest">VIEW ALL</button>
+                </div>
+                <div className="flex gap-4 overflow-x-auto px-6 pb-4 no-scrollbar">
+                    {[
+                        { id: 1, species: 'Largemouth Bass', location: 'Lake Travis', time: 'Golden Hour', size: '22.5"', weight: '6.4 lbs', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/largemouth_bass_catch_1769424713223.png' },
+                        { id: 2, species: 'Rainbow Trout', location: 'Guadalupe River', time: 'Morning Mist', size: '18.2"', weight: '3.1 lbs', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/rainbow_trout_catch_1769424725679.png' },
+                        { id: 3, species: 'Red Drum', location: 'Port Aransas', time: 'High Tide', size: '34.0"', weight: '18.5 lbs', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/redfish_catch_ocean_1769424741309.png' }
+                    ].map((catchItem) => (
+                        <motion.div key={catchItem.id} whileTap={{ scale: 0.98 }} className="glass-card min-w-[300px] p-2 bg-white/[0.02]">
+                            <div className="relative mb-3 h-40 w-full overflow-hidden rounded-xl bg-slate-800">
+                                <img src={catchItem.img} alt={catchItem.species} className="h-full w-full object-cover transition-transform duration-500 hover:scale-110" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                                <div className="absolute bottom-3 left-3 flex items-center gap-2">
+                                    <span className="bg-primary-gold text-black rounded-lg px-2.5 py-1 text-[10px] font-black uppercase tracking-tighter">{catchItem.size}</span>
+                                    <span className="bg-white/10 backdrop-blur-xl border border-white/10 rounded-lg px-2.5 py-1 text-[10px] font-black uppercase tracking-tighter text-white">{catchItem.weight}</span>
                                 </div>
                             </div>
-                        ))}
-                    </div>
-                    {/* Carousel dots */}
-                    <div className="flex justify-center gap-1.5 mt-4">
-                        <div className="h-1 w-4 bg-white/40 rounded-full" />
-                        <div className="h-1 w-1 bg-white/10 rounded-full" />
-                        <div className="h-1 w-1 bg-white/10 rounded-full" />
-                    </div>
-                </motion.div>
-            </div>
+                            <div className="px-3 pb-2">
+                                <div className="flex items-center justify-between mb-0.5">
+                                    <h4 className="font-black text-white text-lg uppercase tracking-tight leading-none">{catchItem.species}</h4>
+                                    <span className="text-[10px] text-primary-gold font-bold uppercase">{catchItem.time}</span>
+                                </div>
+                                <p className="text-xs text-slate-500 font-medium flex items-center gap-1 uppercase tracking-widest italic">
+                                    <MapPin size={10} className="text-primary-blue not-italic" /> {catchItem.location}
+                                </p>
+                            </div>
+                        </motion.div>
+                    ))}
+                </div>
+            </section>
         </div>
     );
 };
+
 
