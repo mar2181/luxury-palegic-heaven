@@ -25,22 +25,22 @@ export const TackleBox: React.FC = () => {
             if (tackle.length === 0) {
                 await db.tackle.bulkAdd([
                     {
-                        name: 'White Spinnerbait',
-                        type: 'lure',
-                        brand: 'Strike King',
-                        color: 'Chartreuse/White',
-                        photo: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=200',
-                        notes: 'Killer for bass in murky water.',
+                        name: 'Poseidon Elite Reel',
+                        type: 'other',
+                        brand: 'Pelagic Gear',
+                        color: 'Silver/Gold',
+                        photo: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/gear_premium_reel_lure_1769427291421.png',
+                        notes: 'High-precision saltwater reel for professional offshore use.',
                         catchIds: [1, 2, 3],
                         createdAt: Date.now()
                     },
                     {
-                        name: 'Senko Worm',
-                        type: 'bait',
-                        brand: 'Yamamoto',
-                        color: 'Watermelon Red',
-                        photo: 'https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?auto=format&fit=crop&q=80&w=200',
-                        notes: 'Texas rig or wacky rig. Consistently catches.',
+                        name: 'Neon Blue Marlin Lure',
+                        type: 'lure',
+                        brand: 'Pelagic Gear',
+                        color: 'Electric Blue',
+                        photo: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/gear_premium_reel_lure_1769427291421.png',
+                        notes: 'High-speed trolling lure for pelagic species.',
                         catchIds: [4, 5],
                         createdAt: Date.now()
                     }

@@ -112,12 +112,13 @@ export const Welcome: React.FC<WelcomeProps> = ({ onEnter }) => {
                         </div>
                         <div className="flex gap-3 overflow-hidden">
                             {[
-                                { name: 'Tuna', weight: '3.5 kg', img: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=200' },
-                                { name: 'Mahi', weight: '3.2 kg', img: 'https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&q=80&w=200' }
+                                { name: 'Tuna', weight: '3.5 kg', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/species_tuna_high_fidelity_1769427239527.png' },
+                                { name: 'Mahi', weight: '3.2 kg', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/species_mahi_high_fidelity_1769427251335.png' },
+                                { name: 'Wahoo', weight: '1.5 kg', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/species_wahoo_high_fidelity_1769427264244.png' }
                             ].map((fish, i) => (
                                 <div key={i} className="flex flex-col gap-1.5 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
-                                    <div className="h-16 w-16 rounded-xl overflow-hidden border border-white/10">
-                                        <img src={fish.img} className="h-full w-full object-cover" />
+                                    <div className="h-16 w-16 rounded-xl overflow-hidden border border-white/10 shadow-lg">
+                                        <img src={fish.img} className="h-full w-full object-cover" alt={fish.name} />
                                     </div>
                                     <p className="text-[9px] font-black text-white leading-none text-center">{fish.name}</p>
                                 </div>

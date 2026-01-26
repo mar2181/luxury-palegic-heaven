@@ -90,6 +90,54 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
         setLayers(prev => prev.map((l: MapLayer) => l.id === id ? { ...l, opacity } : l));
     };
 
+    // Mock initial spots if empty
+    React.useEffect(() => {
+        const seedSpots = async () => {
+            const existing = await db.spots.toArray();
+            if (existing.length === 0) {
+                await db.spots.bulkAdd([
+                    {
+                        name: 'Azure Coast - Site A',
+                        location: { lat: 30.2672, lng: -97.7431 },
+                        type: 'ocean',
+                        access: 'both',
+                        rating: 5,
+                        photos: ['file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/spot_luxury_coastline_1769427278413.png'],
+                        notes: 'Premium deep sea access point with luxury amenities.',
+                        species: ['Tuna', 'Mahi-Mahi', 'Wahoo'],
+                        isFavorite: true,
+                        createdAt: Date.now()
+                    },
+                    {
+                        name: 'Emerald River Lodge',
+                        location: { lat: 30.3672, lng: -97.8431 },
+                        type: 'river',
+                        access: 'shore',
+                        rating: 4.8,
+                        photos: ['file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/spot_luxury_river_mountains_1769427336427.png'],
+                        notes: 'Crystal clear waters, ideal for fly fishing.',
+                        species: ['Rainbow Trout', 'Brook Trout'],
+                        isFavorite: false,
+                        createdAt: Date.now()
+                    },
+                    {
+                        name: 'Sunset Lake Pier',
+                        location: { lat: 30.1672, lng: -97.6431 },
+                        type: 'lake',
+                        access: 'boat',
+                        rating: 4.9,
+                        photos: ['file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/spot_luxury_lake_pier_1769427351391.png'],
+                        notes: 'Private pier access with stunning sunrise views.',
+                        species: ['Largemouth Bass', 'Crappie'],
+                        isFavorite: true,
+                        createdAt: Date.now()
+                    }
+                ]);
+            }
+        };
+        seedSpots();
+    }, []);
+
     return (
         <div className="relative h-screen w-full flex flex-col overflow-hidden">
             {/* Search Header Overlay */}

@@ -136,9 +136,9 @@ export const Dashboard: React.FC<{ onNavigate?: (tab: string) => void }> = ({ on
                 </div>
                 <div className="flex gap-4 overflow-x-auto px-6 pb-4 no-scrollbar">
                     {[
-                        { id: 1, species: 'Largemouth Bass', location: 'Lake Travis', time: 'Golden Hour', size: '22.5"', weight: '6.4 lbs', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/largemouth_bass_catch_1769424713223.png' },
-                        { id: 2, species: 'Rainbow Trout', location: 'Guadalupe River', time: 'Morning Mist', size: '18.2"', weight: '3.1 lbs', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/rainbow_trout_catch_1769424725679.png' },
-                        { id: 3, species: 'Red Drum', location: 'Port Aransas', time: 'High Tide', size: '34.0"', weight: '18.5 lbs', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/redfish_catch_ocean_1769424741309.png' }
+                        { id: 1, species: 'Yellowfin Tuna', location: 'Offshore Gulf', time: 'Golden Hour', size: '52.5"', weight: '112 lbs', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/species_tuna_high_fidelity_1769427239527.png' },
+                        { id: 2, species: 'Mahi-Mahi', location: 'Blue Water', time: 'Mid-Day', size: '42.0"', weight: '34 lbs', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/species_mahi_high_fidelity_1769427251335.png' },
+                        { id: 3, species: 'Wahoo', location: 'Deep Ledge', time: 'Early Morning', size: '58.0"', weight: '62 lbs', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/species_wahoo_high_fidelity_1769427264244.png' }
                     ].map((catchItem) => (
                         <motion.div key={catchItem.id} whileTap={{ scale: 0.98 }} className="glass-card min-w-[300px] p-2 bg-white/[0.02]">
                             <div className="relative mb-3 h-40 w-full overflow-hidden rounded-xl bg-slate-800">
