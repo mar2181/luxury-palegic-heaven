@@ -12,7 +12,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ onEnter }) => {
             {/* Cinematic Background */}
             <div className="absolute inset-0 z-0 h-full w-full pointer-events-none">
                 <img
-                    src="file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/oceanic_underwater_luxury_bg_v2_1769426648660.png"
+                    src="/assets/images/oceanic_underwater_luxury_bg_v2_1769426648660.png"
                     className="h-full w-full object-cover scale-105 opacity-60"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#010413]/40 to-[#010413]" />
@@ -112,9 +112,9 @@ export const Welcome: React.FC<WelcomeProps> = ({ onEnter }) => {
                         </div>
                         <div className="flex gap-3 overflow-hidden">
                             {[
-                                { name: 'Tuna', weight: '3.5 kg', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/species_tuna_high_fidelity_1769427239527.png' },
-                                { name: 'Mahi', weight: '3.2 kg', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/species_mahi_high_fidelity_1769427251335.png' },
-                                { name: 'Wahoo', weight: '1.5 kg', img: 'file:///C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/species_wahoo_high_fidelity_1769427264244.png' }
+                                { name: 'Tuna', weight: '3.5 kg', img: '/assets/images/species_tuna_high_fidelity_1769427239527.png' },
+                                { name: 'Mahi', weight: '3.2 kg', img: '/assets/images/species_mahi_high_fidelity_1769427251335.png' },
+                                { name: 'Wahoo', weight: '1.5 kg', img: '/assets/images/species_wahoo_high_fidelity_1769427264244.png' }
                             ].map((fish, i) => (
                                 <div key={i} className="flex flex-col gap-1.5 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
                                     <div className="h-16 w-16 rounded-xl overflow-hidden border border-white/10 shadow-lg">
