@@ -11,6 +11,12 @@ export const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onIntent }) => {
     const [isOpen, setIsOpen] = useState(false);
     const { isListening, transcript, response, isSpeaking, startListening } = useVoiceAssistant(onIntent);
 
+    // Auto-scroll to bottom of transcripts
+    React.useEffect(() => {
+        const anchor = document.getElementById('voice-anchor');
+        if (anchor) anchor.scrollIntoView({ behavior: 'smooth' });
+    }, [transcript, response]);
+
     return (
         <div className="fixed bottom-24 right-6 z-[2000]">
             <AnimatePresence>
@@ -57,18 +63,29 @@ export const VoiceAssistant: React.FC<VoiceAssistantProps> = ({ onIntent }) => {
                             </div>
 
                             {/* Transcript Display */}
-                            <div className="space-y-3 max-h-40 overflow-y-auto no-scrollbar">
+                            <div className="space-y-4 max-h-48 overflow-y-auto no-scrollbar scroll-smooth pr-1">
                                 {transcript && (
-                                    <div className="flex gap-2">
+                                    <motion.div
+                                        initial={{ opacity: 0, x: -10 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        className="flex gap-2"
+                                    >
                                         <MessageSquare size={12} className="text-slate-600 mt-1 shrink-0" />
-                                        <p className="text-xs text-slate-300 italic">"{transcript}"</p>
-                                    </div>
+                                        <p className="text-xs text-slate-400 italic font-medium leading-relaxed">"{transcript}"</p>
+                                    </motion.div>
                                 )}
                                 {response && (
-                                    <div className="bg-primary-gold/10 p-3 rounded-xl border border-primary-gold/20">
-                                        <p className="text-xs text-white leading-relaxed">{response}</p>
-                                    </div>
+                                    <motion.div
+                                        initial={{ opacity: 0, scale: 0.95 }}
+                                        animate={{ opacity: 1, scale: 1 }}
+                                        className="bg-primary-gold/10 p-3.5 rounded-2xl border border-primary-gold/20 shadow-lg shadow-primary-gold/5"
+                                    >
+                                        <p className="text-[13px] text-white leading-relaxed font-semibold">
+                                            {response}
+                                        </p>
+                                    </motion.div>
                                 )}
+                                <div id="voice-anchor" />
                             </div>
 
                             {/* Controls */}
