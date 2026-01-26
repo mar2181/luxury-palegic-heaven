@@ -12,7 +12,7 @@ export const Welcome: React.FC<WelcomeProps> = ({ onEnter }) => {
             {/* Cinematic Background */}
             <div className="absolute inset-0 z-0 h-full w-full pointer-events-none">
                 <img
-                    src="/assets/images/oceanic_underwater_luxury_bg_v2_1769426648660.png"
+                    src="/assets/images/reef/underwater-coral-reef.webp"
                     className="h-full w-full object-cover scale-105 opacity-60"
                 />
                 <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#010413]/40 to-[#010413]" />
@@ -112,9 +112,9 @@ export const Welcome: React.FC<WelcomeProps> = ({ onEnter }) => {
                         </div>
                         <div className="flex gap-3 overflow-hidden">
                             {[
-                                { name: 'Tuna', weight: '3.5 kg', img: '/assets/images/species_tuna_high_fidelity_1769427239527.png' },
-                                { name: 'Mahi', weight: '3.2 kg', img: '/assets/images/species_mahi_high_fidelity_1769427251335.png' },
-                                { name: 'Wahoo', weight: '1.5 kg', img: '/assets/images/species_wahoo_high_fidelity_1769427264244.png' }
+                                { name: 'Redfish', weight: '5.4 kg', img: '/assets/images/reef/red-fish-reef.webp' },
+                                { name: 'Snapper', weight: '3.6 kg', img: '/assets/images/reef/yellow-fish-wreck.webp' },
+                                { name: 'Reef Fish', weight: '2.3 kg', img: '/assets/images/reef/fish-swimming.webp' }
                             ].map((fish, i) => (
                                 <div key={i} className="flex flex-col gap-1.5 opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
                                     <div className="h-16 w-16 rounded-xl overflow-hidden border border-white/10 shadow-lg">

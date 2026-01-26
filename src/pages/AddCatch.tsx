@@ -31,7 +31,7 @@ export const AddCatch: React.FC<AddCatchProps> = ({ onClose }) => {
 
     const handleTakePhoto = () => {
         // Simulate photo capture
-        setPhotos(['https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=400']);
+        setPhotos(['/assets/images/reef/red-fish-reef.webp']);
         setStep('details');
     };
 

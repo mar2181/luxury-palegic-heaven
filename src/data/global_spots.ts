@@ -9,8 +9,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 5,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/cabo_marlin_hero_1769455948571.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/marlin_species_1769456015080.png'
+            '/assets/images/reef/boat-on-sea.webp',
+            '/assets/images/reef/man-holding-fish.webp'
         ],
         notes: 'World-renowned for Black & Blue Marlin. Year-round deep sea action.',
         species: ['Marlin', 'Yellowfin Tuna', 'Dorado', 'Wahoo'],
@@ -24,8 +24,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 4.8,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/cancun_caribbean_hero_1769455962289.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/mahi_mahi_species_1769456029415.png'
+            '/assets/images/reef/underwater-fish-wreck.webp',
+            '/assets/images/reef/yellow-fish-wreck.webp'
         ],
         notes: 'Access to Ultrafreeze and C58 wrecks. Premier Caribbean sportfishing.',
         species: ['Sailfish', 'Mahi-Mahi', 'Barracuda', 'Kingfish'],
@@ -39,8 +39,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 5,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/lake_el_salto_bass_hero_1769455976279.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/largemouth_bass_species_1769456043615.png'
+            '/assets/images/reef/coastal-aerial.webp',
+            '/assets/images/reef/fish-swimming.webp'
         ],
         notes: 'The undisputed #1 Largemouth Bass lake in the world.',
         species: ['Largemouth Bass'],
@@ -54,8 +54,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 4.7,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/cozumel_reef_hero_1769456448946.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/mahi_mahi_species_1769456029415.png'
+            '/assets/images/reef/vibrant-coral.webp',
+            '/assets/images/reef/underwater-coral-reef.webp'
         ],
         notes: 'Technical fishing along the deep shelf. Great for trolling.',
         species: ['Tuna', 'White Marlin', 'Sailfish'],
@@ -69,8 +69,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 4.9,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/cabo_marlin_hero_1769455948571.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/marlin_species_1769456015080.png'
+            '/assets/images/reef/three-boats.webp',
+            '/assets/images/reef/underwater-structure.webp'
         ],
         notes: 'Legendary offshore bank. Home to cow-grade Yellowfin Tuna.',
         species: ['Yellowfin Tuna', 'Black Marlin', 'Cubera Snapper'],
@@ -86,8 +86,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'both',
         rating: 5,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/key_west_flats_hero_1769455987890.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/tarpon_species_1769456057360.png'
+            '/assets/images/reef/beachfront-aerial.webp',
+            '/assets/images/reef/red-fish-reef.webp'
         ],
         notes: 'World-class flats fishing for the Grand Slam (Permit, Bonefish, Tarpon).',
         species: ['Tarpon', 'Bonefish', 'Permit', 'Snook'],
@@ -101,8 +101,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 5,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/kona_hawaii_hero_1769456001495.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/marlin_species_1769456015080.png'
+            '/assets/images/reef/boat-on-sea.webp',
+            '/assets/images/reef/underwater-shipwreck.webp'
         ],
         notes: 'Deep water starts just offshore. Massive Blue Marlin territory.',
         species: ['Blue Marlin', 'Ahi (Tuna)', 'Ono', 'Mahimahi'],
@@ -116,8 +116,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 4.6,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/chesapeake_bay_hero_1769456090166.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/striped_bass_species_1769456166144.png'
+            '/assets/images/reef/dock-boat.webp',
+            '/assets/images/reef/fish-school-underwater.webp'
         ],
         notes: 'The premier destination for trophy Striped Bass (Rockfish).',
         species: ['Striped Bass', 'Bluefish', 'Drum'],
@@ -131,8 +131,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'both',
         rating: 4.9,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/bighorn_river_hero_1769456103671.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/rainbow_trout_species_1769456069648.png'
+            '/assets/images/reef/coastal-aerial.webp',
+            '/assets/images/reef/fish-swimming.webp'
         ],
         notes: 'One of the best tailwater trout fisheries in the United States.',
         species: ['Brown Trout', 'Rainbow Trout'],
@@ -146,8 +146,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 4.7,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/thousand_islands_hero_1769456123106.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/muskellunge_species_1769456181531.png'
+            '/assets/images/reef/reef-dive-4.jpg',
+            '/assets/images/reef/underwater-structure.webp'
         ],
         notes: 'Elite Smallmouth Bass and Muskie territory.',
         species: ['Smallmouth Bass', 'Muskellunge', 'Northern Pike'],
@@ -161,8 +161,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'shore',
         rating: 4.8,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/marthas_vineyard_hero_1769456137480.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/striped_bass_species_1769456166144.png'
+            '/assets/images/reef/beachfront-aerial.webp',
+            '/assets/images/reef/diver-underwater-coral.webp'
         ],
         notes: 'Legendary surfcasting for Striped Bass during the Fall Run.',
         species: ['Striped Bass', 'Bluefish', 'False Albacore'],
@@ -176,8 +176,8 @@ export const GLOBAL_ELITE_SPOTS: Partial<Spot>[] = [
         access: 'boat',
         rating: 4.5,
         photos: [
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/lake_tahoe_hero_1769456152884.png',
-            'C:/Users/mario/.gemini/antigravity/brain/548c8b3a-3068-466a-a53d-d0c569c195fe/rainbow_trout_species_1769456069648.png'
+            '/assets/images/reef/coastal-aerial.webp',
+            '/assets/images/reef/vibrant-coral.webp'
         ],
         notes: 'Deep alpine lake fishing. Crystal clear waters.',
         species: ['Mackinaw Trout', 'Rainbow Trout', 'Kokanee Salmon'],

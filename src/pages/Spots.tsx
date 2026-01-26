@@ -425,29 +425,29 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
             )}
 
             {/* Map Intelligence Overlay */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-sm px-4 pointer-events-none text-white">
+            <div className="absolute bottom-24 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-sm px-4 pointer-events-none text-white">
                 <motion.div
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    className="glass-dark pointer-events-auto rounded-2xl p-2 border-white/5 shadow-2xl flex items-center gap-3"
+                    className="glass-dark pointer-events-auto rounded-2xl p-2.5 border-white/5 shadow-2xl flex items-center gap-3 backdrop-blur-xl"
                 >
-                    <div className="flex flex-col items-center justify-center h-10 w-10 rounded-xl bg-white/5 border border-white/10 shrink-0">
-                        <Compass className={`text-primary-gold transition-transform duration-700 ${isLoadingWeather ? 'animate-spin' : ''}`} style={{ transform: centerWeather ? `rotate(${centerWeather.windDeg}deg)` : 'none' }} size={16} />
+                    <div className="flex flex-col items-center justify-center h-12 w-12 rounded-xl bg-white/5 border border-white/10 shrink-0">
+                        <Compass className={`text-primary-gold transition-transform duration-700 ${isLoadingWeather ? 'animate-spin' : ''}`} style={{ transform: centerWeather ? `rotate(${centerWeather.windDeg}deg)` : 'none' }} size={18} />
                         <span className="text-[7px] font-bold text-slate-500 mt-0.5">WIND</span>
                     </div>
 
-                    <div className="flex-1 grid grid-cols-3 gap-1 px-1 border-x border-white/10">
+                    <div className="flex-1 grid grid-cols-3 gap-2 px-2 border-x border-white/10">
                         <div className="flex flex-col items-center">
-                            <span className="text-[6px] font-bold text-slate-500 uppercase tracking-tighter">Temp</span>
-                            <span className="text-xs font-bold text-white">{centerWeather ? `${Math.round(centerWeather.temp)}°` : '--'}</span>
+                            <span className="text-[7px] font-bold text-slate-500 uppercase tracking-tighter">Temp</span>
+                            <span className="text-sm font-bold text-white">{centerWeather ? `${Math.round(centerWeather.temp)}°` : '--'}</span>
                         </div>
                         <div className="flex flex-col items-center">
-                            <span className="text-[6px] font-bold text-slate-500 uppercase tracking-tighter">Wind</span>
-                            <span className="text-xs font-bold text-white">{centerWeather ? `${Math.round(centerWeather.windSpeed)}m` : '--'}</span>
+                            <span className="text-[7px] font-bold text-slate-500 uppercase tracking-tighter">Wind</span>
+                            <span className="text-sm font-bold text-white">{centerWeather ? `${Math.round(centerWeather.windSpeed)}m` : '--'}</span>
                         </div>
                         <div className="flex flex-col items-center">
-                            <span className="text-[6px] font-bold text-slate-500 uppercase tracking-tighter">Baro</span>
-                            <span className="text-xs font-bold text-white tracking-tighter">{centerWeather ? `${centerWeather.pressure}h` : '--'}</span>
+                            <span className="text-[7px] font-bold text-slate-500 uppercase tracking-tighter">Baro</span>
+                            <span className="text-sm font-bold text-white tracking-tighter">{centerWeather ? `${centerWeather.pressure}h` : '--'}</span>
                         </div>
                     </div>
 

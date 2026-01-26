@@ -136,9 +136,9 @@ export const Dashboard: React.FC<{ onNavigate?: (tab: string) => void }> = ({ on
                 </div>
                 <div className="flex gap-4 overflow-x-auto px-6 pb-4 no-scrollbar">
                     {[
-                        { id: 1, species: 'Yellowfin Tuna', location: 'Offshore Gulf', time: 'Golden Hour', size: '52.5"', weight: '112 lbs', img: '/assets/images/species_tuna_high_fidelity_1769427239527.png' },
-                        { id: 2, species: 'Mahi-Mahi', location: 'Blue Water', time: 'Mid-Day', size: '42.0"', weight: '34 lbs', img: '/assets/images/species_mahi_high_fidelity_1769427251335.png' },
-                        { id: 3, species: 'Wahoo', location: 'Deep Ledge', time: 'Early Morning', size: '58.0"', weight: '62 lbs', img: '/assets/images/species_wahoo_high_fidelity_1769427264244.png' }
+                        { id: 1, species: 'Redfish', location: 'RGV Reef', time: 'Golden Hour', size: '28.5"', weight: '12 lbs', img: '/assets/images/reef/red-fish-reef.webp' },
+                        { id: 2, species: 'Yellow Snapper', location: 'Wreck Site', time: 'Mid-Day', size: '22.0"', weight: '8 lbs', img: '/assets/images/reef/yellow-fish-wreck.webp' },
+                        { id: 3, species: 'Reef Fish', location: 'Deep Ledge', time: 'Early Morning', size: '18.0"', weight: '5 lbs', img: '/assets/images/reef/fish-swimming.webp' }
                     ].map((catchItem) => (
                         <motion.div key={catchItem.id} whileTap={{ scale: 0.98 }} className="glass-card min-w-[300px] p-2 bg-white/[0.02]">
                             <div className="relative mb-3 h-40 w-full overflow-hidden rounded-xl bg-slate-800">
