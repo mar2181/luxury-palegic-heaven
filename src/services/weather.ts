@@ -82,3 +82,24 @@ export const calculateFishingScore = (weather: WeatherData): number => {
 
     return Math.min(Math.max(score + (Math.random() * 0.4 - 0.2), 1), 10);
 };
+
+export interface RadarFrames {
+    host: string;
+    timestamps: number[];
+}
+
+export const fetchRadarFrames = async (): Promise<RadarFrames | null> => {
+    try {
+        const response = await fetch('https://api.rainviewer.com/public/weather-maps.json');
+        if (response.ok) {
+            const data = await response.json();
+            return {
+                host: data.host,
+                timestamps: data.radar.past.map((p: any) => p.time)
+            };
+        }
+    } catch (error) {
+        console.error('Failed to fetch radar frames:', error);
+    }
+    return null;
+};

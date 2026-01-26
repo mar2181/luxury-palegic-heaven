@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
-import { MapPin, Navigation, Search, Anchor, Layers, Wind, Thermometer, Waves, X, Star, Compass } from 'lucide-react';
+import { MapPin, Navigation, Search, Anchor, Layers, Wind, Thermometer, Waves, X, Star, Compass, RefreshCw } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { db, type Spot } from '../lib/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { API_CONFIG } from '../config';
 import { SPI_REEFS } from '../data/spi_reefs';
-import { fetchWeather, type WeatherData } from '../services/weather';
+import { fetchWeather, fetchRadarFrames, type WeatherData, type RadarFrames } from '../services/weather';
 import L from 'leaflet';
 
 // Fix for default marker icons
@@ -49,6 +49,29 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
     const [mapCenter, setMapCenter] = useState<[number, number]>([26.27, -97.04]);
     const [centerWeather, setCenterWeather] = useState<WeatherData | null>(null);
     const [isLoadingWeather, setIsLoadingWeather] = useState(false);
+
+    // Animation state
+    const [radarFrames, setRadarFrames] = useState<RadarFrames | null>(null);
+    const [currentFrameIndex, setCurrentFrameIndex] = useState(0);
+    const [isAnimating, setIsAnimating] = useState(true);
+
+    const loadRadarData = async () => {
+        const frames = await fetchRadarFrames();
+        if (frames) setRadarFrames(frames);
+    };
+
+    React.useEffect(() => {
+        loadRadarData();
+    }, []);
+
+    // Radar Animation Loop
+    React.useEffect(() => {
+        if (!isAnimating || !radarFrames) return;
+        const timer = setInterval(() => {
+            setCurrentFrameIndex((prev) => (prev + 1) % radarFrames.timestamps.length);
+        }, 800);
+        return () => clearInterval(timer);
+    }, [isAnimating, radarFrames]);
 
     const loadCenterWeather = async (lat: number, lng: number) => {
         setIsLoadingWeather(true);
@@ -295,14 +318,32 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
                     />
 
                     {/* Environmental Overlays */}
-                    {layers.map((layer: MapLayer) => layer.isActive && (
-                        <TileLayer
-                            key={layer.id}
-                            url={layer.url}
-                            opacity={layer.opacity}
-                            zIndex={layer.id === 'depth' ? 10 : 20}
-                        />
-                    ))}
+                    {layers.map((layer: MapLayer) => {
+                        if (!layer.isActive) return null;
+
+                        // Handle Animated Radar
+                        if (layer.id === 'rain' && radarFrames) {
+                            const timestamp = radarFrames.timestamps[currentFrameIndex];
+                            const url = `${radarFrames.host}/v2/radar/${timestamp}/256/{z}/{x}/{y}/1/1_1.png`;
+                            return (
+                                <TileLayer
+                                    key={`rain-${timestamp}`}
+                                    url={url}
+                                    opacity={layer.opacity}
+                                    zIndex={25}
+                                />
+                            );
+                        }
+
+                        return (
+                            <TileLayer
+                                key={layer.id}
+                                url={layer.url}
+                                opacity={layer.opacity}
+                                zIndex={layer.id === 'depth' ? 10 : 20}
+                            />
+                        );
+                    })}
 
                     {filteredSpots.map((spot: Spot) => (
                         <Marker
@@ -326,63 +367,149 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
                 </MapContainer>
             </div>
 
+            {/* Animated Wind Flow Layer - Global Map Overlay */}
+            {layers.find(l => l.id === 'wind' && l.isActive) && (
+                <div className="absolute inset-0 z-[400] pointer-events-none opacity-60 mix-blend-screen overflow-hidden">
+                    <svg className="w-full h-full">
+                        <defs>
+                            <pattern id="wind-pattern" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+                                <motion.path
+                                    d="M 10 60 Q 30 50 50 60 T 110 60"
+                                    fill="none"
+                                    stroke="rgba(255,255,255,0.6)"
+                                    strokeWidth="0.7"
+                                    strokeLinecap="round"
+                                    animate={{
+                                        x: [0, 120],
+                                        opacity: [0, 0.7, 0]
+                                    }}
+                                    transition={{
+                                        duration: centerWeather ? 8 / (centerWeather.windSpeed / 5 + 1) : 3,
+                                        repeat: Infinity,
+                                        ease: "linear"
+                                    }}
+                                />
+                                <motion.path
+                                    d="M 20 20 Q 50 10 80 20 T 130 20"
+                                    fill="none"
+                                    stroke="rgba(148,163,184,0.4)"
+                                    strokeWidth="0.5"
+                                    strokeLinecap="round"
+                                    animate={{
+                                        x: [-60, 180],
+                                        opacity: [0, 0.5, 0]
+                                    }}
+                                    transition={{
+                                        duration: centerWeather ? 10 / (centerWeather.windSpeed / 5 + 1) : 4,
+                                        repeat: Infinity,
+                                        ease: "linear",
+                                        delay: 1.5
+                                    }}
+                                />
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#wind-pattern)" />
+                    </svg>
+                </div>
+            )}
+
             {/* Map Intelligence Overlay */}
-            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-md px-4 pointer-events-none">
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[1000] w-full max-w-sm px-4 pointer-events-none text-white">
                 <motion.div
                     initial={{ y: 20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    className="glass-dark pointer-events-auto rounded-2xl p-3 border-white/5 shadow-2xl flex items-center gap-4"
+                    className="glass-dark pointer-events-auto rounded-2xl p-2 border-white/5 shadow-2xl flex items-center gap-3"
                 >
-                    <div className="flex flex-col items-center justify-center h-12 w-12 rounded-xl bg-white/5 border border-white/10 shrink-0">
-                        <Compass className={`text-primary-gold transition-transform duration-700 ${isLoadingWeather ? 'animate-spin' : ''}`} style={{ transform: centerWeather ? `rotate(${centerWeather.windDeg}deg)` : 'none' }} size={20} />
-                        <span className="text-[8px] font-bold text-slate-500 mt-1">WIND</span>
+                    <div className="flex flex-col items-center justify-center h-10 w-10 rounded-xl bg-white/5 border border-white/10 shrink-0">
+                        <Compass className={`text-primary-gold transition-transform duration-700 ${isLoadingWeather ? 'animate-spin' : ''}`} style={{ transform: centerWeather ? `rotate(${centerWeather.windDeg}deg)` : 'none' }} size={16} />
+                        <span className="text-[7px] font-bold text-slate-500 mt-0.5">WIND</span>
                     </div>
 
-                    <div className="flex-1 grid grid-cols-3 gap-2 px-2 border-x border-white/10">
+                    <div className="flex-1 grid grid-cols-3 gap-1 px-1 border-x border-white/10">
                         <div className="flex flex-col items-center">
-                            <span className="text-[7px] font-bold text-slate-500 uppercase tracking-tighter">Temp</span>
-                            <span className="text-sm font-bold text-white">{centerWeather ? `${Math.round(centerWeather.temp)}°` : '--'}</span>
+                            <span className="text-[6px] font-bold text-slate-500 uppercase tracking-tighter">Temp</span>
+                            <span className="text-xs font-bold text-white">{centerWeather ? `${Math.round(centerWeather.temp)}°` : '--'}</span>
                         </div>
                         <div className="flex flex-col items-center">
-                            <span className="text-[7px] font-bold text-slate-500 uppercase tracking-tighter">Wind</span>
-                            <span className="text-sm font-bold text-white">{centerWeather ? `${Math.round(centerWeather.windSpeed)}m` : '--'}</span>
+                            <span className="text-[6px] font-bold text-slate-500 uppercase tracking-tighter">Wind</span>
+                            <span className="text-xs font-bold text-white">{centerWeather ? `${Math.round(centerWeather.windSpeed)}m` : '--'}</span>
                         </div>
                         <div className="flex flex-col items-center">
-                            <span className="text-[7px] font-bold text-slate-500 uppercase tracking-tighter">Baro</span>
-                            <span className="text-sm font-bold text-white tracking-tighter">{centerWeather ? `${centerWeather.pressure}h` : '--'}</span>
+                            <span className="text-[6px] font-bold text-slate-500 uppercase tracking-tighter">Baro</span>
+                            <span className="text-xs font-bold text-white tracking-tighter">{centerWeather ? `${centerWeather.pressure}h` : '--'}</span>
                         </div>
                     </div>
 
-                    <div className="flex flex-col items-end gap-1 shrink-0 px-2">
-                        <span className="text-[8px] font-bold text-slate-400 italic">Center Coordinates</span>
-                        <div className="flex items-center gap-2 text-[9px] font-mono text-primary-blue">
-                            <span>{mapCenter[0].toFixed(3)}°N</span>
-                            <span>{mapCenter[1].toFixed(3)}°W</span>
+                    <div className="flex flex-col items-end gap-0.5 shrink-0 px-1">
+                        <span className="text-[7px] font-bold text-slate-400 italic">SPI Center</span>
+                        <div className="flex items-center gap-1.5 text-[8px] font-mono text-primary-blue">
+                            <span>{mapCenter[0].toFixed(2)}°N</span>
+                            <span>{mapCenter[1].toFixed(2)}°W</span>
                         </div>
                     </div>
                 </motion.div>
             </div>
 
-            {/* Map Legends */}
-            <div className="absolute top-48 left-6 z-[999] flex flex-col gap-2">
-                {layers.filter(l => l.isActive && (l.id === 'wind' || l.id === 'temp' || l.id === 'rain' || l.id === 'pressure')).map(layer => (
-                    <motion.div
-                        key={`legend-${layer.id}`}
-                        initial={{ x: -20, opacity: 0 }}
-                        animate={{ x: 0, opacity: 1 }}
-                        className="glass-dark p-2 rounded-xl border-white/5 shadow-xl min-w-[120px]"
-                    >
-                        <div className="flex items-center gap-2 mb-2">
-                            <layer.icon size={12} className={layer.color} />
-                            <span className="text-[9px] font-bold uppercase tracking-wider text-slate-300">{layer.name}</span>
-                        </div>
-                        <div className="h-2 w-full rounded-full bg-gradient-to-r from-blue-500 via-green-400 to-red-500 mb-1" />
-                        <div className="flex justify-between text-[8px] font-bold text-slate-500">
-                            <span>{layer.id === 'temp' ? '40°F' : layer.id === 'wind' ? '0kts' : layer.id === 'pressure' ? '980h' : 'Light'}</span>
-                            <span>{layer.id === 'temp' ? '95°F' : layer.id === 'wind' ? '40kts' : layer.id === 'pressure' ? '1040h' : 'Heavy'}</span>
-                        </div>
-                    </motion.div>
-                ))}
+            {/* Redesigned Marine Gauge Legends */}
+            <div className="absolute top-48 left-6 z-[999] flex flex-col gap-3">
+                {layers.filter(l => l.isActive && (l.id === 'wind' || l.id === 'temp' || l.id === 'rain' || l.id === 'pressure')).map(layer => {
+                    const value = centerWeather ? (
+                        layer.id === 'temp' ? centerWeather.temp :
+                            layer.id === 'wind' ? centerWeather.windSpeed :
+                                layer.id === 'pressure' ? centerWeather.pressure : 50
+                    ) : 0;
+
+                    const min = layer.id === 'temp' ? 40 : layer.id === 'wind' ? 0 : layer.id === 'pressure' ? 980 : 0;
+                    const max = layer.id === 'temp' ? 100 : layer.id === 'wind' ? 40 : layer.id === 'pressure' ? 1040 : 100;
+                    const percent = Math.min(Math.max(((value - min) / (max - min)) * 100, 0), 100);
+
+                    return (
+                        <motion.div
+                            key={`legend-${layer.id}`}
+                            initial={{ x: -20, opacity: 0 }}
+                            animate={{ x: 0, opacity: 1 }}
+                            className="glass-dark p-3 rounded-2xl border-white/5 shadow-xl min-w-[140px]"
+                        >
+                            <div className="flex items-center justify-between mb-2">
+                                <div className="flex items-center gap-2">
+                                    <layer.icon size={14} className={layer.color} />
+                                    <span className="text-[9px] font-bold uppercase tracking-wider text-slate-200">{layer.name}</span>
+                                </div>
+                                {layer.id === 'rain' && (
+                                    <button
+                                        onClick={() => setIsAnimating(!isAnimating)}
+                                        className="p-1 rounded-md bg-white/5 hover:bg-white/10"
+                                    >
+                                        {isAnimating ? <RefreshCw size={10} className="animate-spin text-primary-gold" /> : <div className="w-2.5 h-2.5 bg-slate-500 rounded-sm" />}
+                                    </button>
+                                )}
+                            </div>
+
+                            <div className="relative h-4 w-full rounded-full bg-slate-900 border border-white/5 overflow-hidden mb-1.5 shadow-inner">
+                                <div
+                                    className={`absolute inset-y-0 left-0 transition-all duration-1000 ${layer.id === 'temp' ? 'bg-gradient-to-r from-blue-700 via-emerald-400 via-orange-400 to-red-600' :
+                                            layer.id === 'wind' ? 'bg-gradient-to-r from-slate-600 via-cyan-400 to-blue-600' :
+                                                layer.id === 'pressure' ? 'bg-gradient-to-r from-purple-900 via-purple-500 to-pink-500' :
+                                                    'bg-primary-gold'
+                                        }`}
+                                    style={{ width: '100%' }}
+                                />
+                                {/* Marker for current value */}
+                                <motion.div
+                                    className="absolute inset-y-0 w-1 bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] z-10"
+                                    animate={{ left: `${percent}%` }}
+                                    transition={{ type: "spring", stiffness: 50 }}
+                                />
+                            </div>
+
+                            <div className="flex justify-between text-[8px] font-black text-slate-500">
+                                <span>{min}{layer.id === 'temp' ? '°F' : layer.id === 'wind' ? 'kts' : ''}</span>
+                                <span className="text-white">{Math.round(value)}{layer.id === 'temp' ? '°' : ''}</span>
+                                <span>{max}{layer.id === 'temp' ? '°F' : layer.id === 'wind' ? 'kts' : ''}</span>
+                            </div>
+                        </motion.div>
+                    );
+                })}
             </div>
 
             {/* Spot Detail Sheets */}
