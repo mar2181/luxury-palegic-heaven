@@ -6,6 +6,7 @@ import { db, type Spot } from '../lib/db';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { API_CONFIG } from '../config';
 import { SPI_REEFS } from '../data/spi_reefs';
+import { GLOBAL_ELITE_SPOTS } from '../data/global_spots';
 import { fetchWeather, fetchRadarFrames, type WeatherData, type RadarFrames } from '../services/weather';
 import L from 'leaflet';
 
@@ -212,6 +213,12 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
                     ...newSpots,
                     ...(SPI_REEFS as any[])
                 ]);
+            }
+
+            // Check for Global Elite spots
+            const globalCheck = await db.spots.where('name').equals('Cabo San Lucas - Marlin Capital').first();
+            if (!globalCheck) {
+                await db.spots.bulkAdd(GLOBAL_ELITE_SPOTS as any[]);
             }
         };
         seedSpots();
@@ -488,9 +495,9 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
                             <div className="relative h-4 w-full rounded-full bg-slate-900 border border-white/5 overflow-hidden mb-1.5 shadow-inner">
                                 <div
                                     className={`absolute inset-y-0 left-0 transition-all duration-1000 ${layer.id === 'temp' ? 'bg-gradient-to-r from-blue-700 via-emerald-400 via-orange-400 to-red-600' :
-                                            layer.id === 'wind' ? 'bg-gradient-to-r from-slate-600 via-cyan-400 to-blue-600' :
-                                                layer.id === 'pressure' ? 'bg-gradient-to-r from-purple-900 via-purple-500 to-pink-500' :
-                                                    'bg-primary-gold'
+                                        layer.id === 'wind' ? 'bg-gradient-to-r from-slate-600 via-cyan-400 to-blue-600' :
+                                            layer.id === 'pressure' ? 'bg-gradient-to-r from-purple-900 via-purple-500 to-pink-500' :
+                                                'bg-primary-gold'
                                         }`}
                                     style={{ width: '100%' }}
                                 />
