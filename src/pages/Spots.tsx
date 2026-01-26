@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from 'react-leaflet';
-import { MapPin, Navigation, Search, Anchor, Layers, Wind, Thermometer, Waves, X, Star, Compass, RefreshCw } from 'lucide-react';
+import { MapPin, Navigation, Search, Anchor, Layers, Wind, Thermometer, Waves, X, Star, Compass, RefreshCw, Share2 } from 'lucide-react';
+import { SyncModal } from '../components/SyncModal';
 import { motion, AnimatePresence } from 'framer-motion';
 import { db, type Spot } from '../lib/db';
 import { useLiveQuery } from 'dexie-react-hooks';
@@ -47,6 +48,7 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
     const [searchQuery, setSearchQuery] = useState('');
     const [filterType, setFilterType] = useState('all');
     const [showLayerPanel, setShowLayerPanel] = useState(false);
+    const [showSyncModal, setShowSyncModal] = useState(false);
     const [mapCenter, setMapCenter] = useState<[number, number]>([26.27, -97.04]);
     const [centerWeather, setCenterWeather] = useState<WeatherData | null>(null);
     const [isLoadingWeather, setIsLoadingWeather] = useState(false);
@@ -241,6 +243,13 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="flex-1 bg-transparent px-3 py-1 outline-none text-sm placeholder:text-slate-600 font-medium"
                     />
+                    <button
+                        onClick={() => setShowSyncModal(true)}
+                        className="p-2 ml-1 glass-dark text-slate-400 hover:text-primary-gold rounded-xl border-white/5 transition-all"
+                        title="Sync & Share"
+                    >
+                        <Share2 size={16} />
+                    </button>
                 </div>
                 <div className="flex gap-2 overflow-x-auto no-scrollbar pb-2">
                     {['all', 'lake', 'river', 'pond', 'ocean'].map((type) => (
@@ -582,6 +591,10 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
                         </div>
                     </motion.div>
                 )}
+            </AnimatePresence>
+
+            <AnimatePresence>
+                {showSyncModal && <SyncModal onClose={() => setShowSyncModal(false)} />}
             </AnimatePresence>
         </div>
     );

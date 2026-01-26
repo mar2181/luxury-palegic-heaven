@@ -5,35 +5,48 @@ export interface FishingKnowledge {
         strategies: string[];
         regulations: string;
     }>;
+    weatherStrategies: Record<string, string>;
     generalTips: string[];
 }
 
 export const FISHING_KNOWLEDGE: FishingKnowledge = {
     species: {
         'Redfish': {
-            habitats: ['Shallow flats', 'Mangroves', 'Artifical reefs'],
-            bestBaits: ['Gold spoons', 'Live shrimp', 'Soft plastic jigs'],
-            strategies: ['Sight casting in shallow water', 'Slow retrieve near structure'],
+            habitats: ['Shallow flats', 'Mangroves', 'Artifical reefs', 'Grass lines'],
+            bestBaits: ['Gold spoons', 'Live shrimp', 'Soft plastic jigs', 'Cut mullet'],
+            strategies: ['Sight casting in shallow water', 'Slow retrieve near structure', 'Popping corks in the grass'],
             regulations: 'Limit is 3 fish per person, 20-28 inches in Texas.'
         },
         'Snapper': {
-            habitats: ['Deep reefs', 'Shipwrecks', 'Oil platforms'],
-            bestBaits: ['Squid', 'Cigar minnows', 'Vertical jigs'],
-            strategies: ['Bottom fishing with heavy weights', 'Drifting over structure'],
-            regulations: 'Size and bag limits vary by season. Generally 16-inch minimum in Federal waters.'
+            habitats: ['Deep reefs', 'Shipwrecks', 'Oil platforms', 'Ledges'],
+            bestBaits: ['Squid', 'Cigar minnows', 'Vertical jigs', 'Pinfish'],
+            strategies: ['Bottom fishing with heavy weights', 'Drifting over structure', 'Chumming the surface'],
+            regulations: 'Size/bag limits vary by season. Generally 16-inch minimum in Federal waters for Red Snapper.'
         },
         'Mahi-Mahi': {
-            habitats: ['Open ocean', 'Floating debris', 'Weed lines'],
-            bestBaits: ['Ballyhoo', 'Brightly colored trolling lures', 'Live bait'],
-            strategies: ['Trolling high speed near weed lines', 'Casting near floating objects'],
-            regulations: 'Varies by state, often 10-20 inch minimum.'
+            habitats: ['Open ocean', 'Floating debris', 'Weed lines', 'Current rips'],
+            bestBaits: ['Ballyhoo', 'Brightly colored trolling lures', 'Live bait', 'Bucktail jigs'],
+            strategies: ['Trolling 7-9 knots near sargassum', 'Casting near floating objects', 'Keeping one fish in the water to hold the school'],
+            regulations: 'Varies by state, often 20-inch minimum fork length.'
         },
         'Tuna': {
-            habitats: ['Deep open ocean', 'Temperature breaks', 'Bird schools'],
-            bestBaits: ['Topwater poppers', 'Chunked sardines', 'Deep diving lures'],
-            strategies: ['Chumming behind the boat', 'Casting into boiling schools'],
-            regulations: 'Strict federal permits required for Bluefin. Yellowfin limits vary.'
+            habitats: ['Deep open ocean', 'Temperature breaks', 'Bird schools', 'Canyons'],
+            bestBaits: ['Topwater poppers', 'Chunked sardines', 'Deep diving lures', 'Cedar plugs'],
+            strategies: ['Chumming behind the boat', 'Casting into boiling schools', 'Trolling deep diving lures near breaks'],
+            regulations: 'Strict federal permits required. Yellowfin minimum 27-inch curved fork length.'
+        },
+        'Wahoo': {
+            habitats: ['Deep water', 'Structure changes', 'Current edges'],
+            bestBaits: ['High-speed lures', 'Large ballyhoo', 'Deep diving plugs'],
+            strategies: ['Trolling at 15-20 knots', 'Staggering lines at different depths'],
+            regulations: 'Check local state limits; often 2 fish per person.'
         }
+    },
+    weatherStrategies: {
+        'highPressure': "Pressure is high and stable. Fish should be active throughout the column. Aggressive presentations like topwaters will work well.",
+        'fallingPressure': "Pressure is falling. The bite will likely intensify as a storm approaches. Use faster retrieves and larger baits.",
+        'lowPressure': "Pressure is low. Fish may go deep or into heavy cover. Use slow, subtle presentations like weighted soft plastics.",
+        'windy': "Choppy water adds oxygen but makes sight casting hard. Use noisier baits like rattle rigs or popping corks."
     },
     generalTips: [
         "Always check the tide charts; fish are more active during moving water.",
