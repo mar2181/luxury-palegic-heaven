@@ -110,48 +110,61 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
         setLayers(prev => prev.map((l: MapLayer) => l.id === id ? { ...l, opacity } : l));
     };
 
-    // Mock initial spots if empty
+    // Mock initial spots if empty or SPI data missing
     React.useEffect(() => {
         const seedSpots = async () => {
-            const existing = await db.spots.toArray();
-            if (existing.length === 0) {
+            const spiCheck = await db.spots.where('name').equals('heb').first();
+
+            if (!spiCheck) {
+                // If the user had initial mock data but not SPI data, we still want to add them
+                const existing = await db.spots.toArray();
+                const alreadyHasInitial = existing.some(s => s.name === 'Azure Coast - Site A');
+
+                const newSpots = [];
+                if (!alreadyHasInitial) {
+                    newSpots.push(
+                        {
+                            name: 'Azure Coast - Site A',
+                            location: { lat: 30.2672, lng: -97.7431 },
+                            type: 'ocean',
+                            access: 'both',
+                            rating: 5,
+                            photos: ['/assets/images/spot_luxury_coastline_1769427278413.png'],
+                            notes: 'Premium deep sea access point with luxury amenities.',
+                            species: ['Tuna', 'Mahi-Mahi', 'Wahoo'],
+                            isFavorite: true,
+                            createdAt: Date.now()
+                        },
+                        {
+                            name: 'Emerald River Lodge',
+                            location: { lat: 30.3672, lng: -97.8431 },
+                            type: 'river',
+                            access: 'shore',
+                            rating: 4.8,
+                            photos: ['/assets/images/spot_luxury_river_mountains_1769427336427.png'],
+                            notes: 'Crystal clear waters, ideal for fly fishing.',
+                            species: ['Rainbow Trout', 'Brook Trout'],
+                            isFavorite: false,
+                            createdAt: Date.now()
+                        },
+                        {
+                            name: 'Sunset Lake Pier',
+                            location: { lat: 30.1672, lng: -97.6431 },
+                            type: 'lake',
+                            access: 'boat',
+                            rating: 4.9,
+                            photos: ['/assets/images/spot_luxury_lake_pier_1769427351391.png'],
+                            notes: 'Private pier access with stunning sunrise views.',
+                            species: ['Largemouth Bass', 'Crappie'],
+                            isFavorite: true,
+                            createdAt: Date.now()
+                        }
+                    );
+                }
+
+                // Add all SPI reefs
                 await db.spots.bulkAdd([
-                    {
-                        name: 'Azure Coast - Site A',
-                        location: { lat: 30.2672, lng: -97.7431 },
-                        type: 'ocean',
-                        access: 'both',
-                        rating: 5,
-                        photos: ['/assets/images/spot_luxury_coastline_1769427278413.png'],
-                        notes: 'Premium deep sea access point with luxury amenities.',
-                        species: ['Tuna', 'Mahi-Mahi', 'Wahoo'],
-                        isFavorite: true,
-                        createdAt: Date.now()
-                    },
-                    {
-                        name: 'Emerald River Lodge',
-                        location: { lat: 30.3672, lng: -97.8431 },
-                        type: 'river',
-                        access: 'shore',
-                        rating: 4.8,
-                        photos: ['/assets/images/spot_luxury_river_mountains_1769427336427.png'],
-                        notes: 'Crystal clear waters, ideal for fly fishing.',
-                        species: ['Rainbow Trout', 'Brook Trout'],
-                        isFavorite: false,
-                        createdAt: Date.now()
-                    },
-                    {
-                        name: 'Sunset Lake Pier',
-                        location: { lat: 30.1672, lng: -97.6431 },
-                        type: 'lake',
-                        access: 'boat',
-                        rating: 4.9,
-                        photos: ['/assets/images/spot_luxury_lake_pier_1769427351391.png'],
-                        notes: 'Private pier access with stunning sunrise views.',
-                        species: ['Largemouth Bass', 'Crappie'],
-                        isFavorite: true,
-                        createdAt: Date.now()
-                    },
+                    ...newSpots,
                     ...(SPI_REEFS as any[])
                 ]);
             }
