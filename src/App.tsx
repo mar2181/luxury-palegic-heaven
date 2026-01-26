@@ -11,6 +11,7 @@ import { SpotDetail } from './pages/SpotDetail';
 import { Welcome } from './pages/Welcome';
 import type { Spot } from './lib/db';
 import { motion, AnimatePresence } from 'framer-motion';
+import { VoiceAssistant } from './components/VoiceAssistant';
 
 function App() {
   const [isWelcome, setIsWelcome] = useState(true);
@@ -99,6 +100,7 @@ function App() {
           </AnimatePresence>
 
           <BottomNav activeTab={activeTab} setActiveTab={handleTabChange} />
+          <VoiceAssistant />
         </motion.div>
       )}
     </AnimatePresence>
