@@ -101,3 +101,12 @@ The "Pelagic Heaven" engine is now ready for deployment.
 - **Centralized API Config:** Easily manage global API keys for premium layers in `src/config.ts`.
 - **Map Intelligence Panel:** Floating real-time dashboard that pulls weather data and wind direction for any coordinate on the map.
 - **Dynamic Legends:** Visual scaling for Sea Surface Temperature, Wind, and Barometric Pressure.
+
+### 13. Global Elite Fishing Spots
+- **Multi-Region Support:** Expanded database with 15+ world-class locations across the US (Hawaii, Florida, NY) and Mexico (Cabo, Cancun, Lakes).
+- **Hybrid Storage Architecture:** Leverages IndexedDB for local persistence and TypeScript seed files for automated high-value data delivery.
+
+### 14. Premium Global Assets
+- **Cinema-Quality Visuals:** 12+ world-class fishing destinations now feature high-fidelity "Location Hero" images.
+- **High-Fidelity Species Art:** Detailed illustrations for key species like Blue Marlin, Mahi-Mahi, Striper, and Muskie.
+- **Intelligent Database Sync:** A custom synchronization logic updates local spot metadata (matched by name) while preserving user-added catches and locations.

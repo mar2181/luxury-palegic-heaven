@@ -215,10 +215,14 @@ export const Spots: React.FC<SpotsProps> = ({ onSelectSpot }) => {
                 ]);
             }
 
-            // Check for Global Elite spots
-            const globalCheck = await db.spots.where('name').equals('Cabo San Lucas - Marlin Capital').first();
-            if (!globalCheck) {
-                await db.spots.bulkAdd(GLOBAL_ELITE_SPOTS as any[]);
+            // Sync Global Elite spots (Updates images/metadata if name matches)
+            for (const spot of GLOBAL_ELITE_SPOTS) {
+                const existing = await db.spots.where('name').equals(spot.name!).first();
+                if (existing) {
+                    await db.spots.update(existing.id!, spot);
+                } else {
+                    await db.spots.add(spot as any);
+                }
             }
         };
         seedSpots();
